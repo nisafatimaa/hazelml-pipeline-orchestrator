@@ -1,6 +1,18 @@
 # HazelML Pipeline Orchestrator
 
 Intelligent ML Pipeline Coordination with HazelJS Framework
+## Installation
+
+### Prerequisites
+- Node.js 16+
+- HazelJS framework (installed separately)
+
+### Setup
+1. Clone HazelJS repository: `git clone https://github.com/hazel-js/hazeljs.git`
+2. Build HazelJS: `cd hazeljs && npm install && npm run build`
+3. Clone this repository: `git clone https://github.com/YOUR_USERNAME/hazelml-pipeline-orchestrator.git`
+4. Install dependencies: `cd hazelml-pipeline-orchestrator && npm install`
+5. Start the application: `npm run dev`
 
 ## 🚀 Features
 

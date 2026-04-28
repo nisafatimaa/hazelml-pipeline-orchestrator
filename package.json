@@ -1,0 +1,23 @@
+{
+  "name": "hazelml-pipeline-orchestrator",
+  "version": "1.0.0",
+  "description": "Intelligent ML Pipeline Orchestrator with HazelJS",
+  "main": "dist/index.js",
+  "scripts": {
+    "dev": "ts-node-dev --respawn --transpile-only src/index.ts",
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "test": "jest"
+  },
+  "dependencies": {
+    "@hazeljs/core": "file:../hazeljs/packages/core",
+    "@hazeljs/agent": "file:../hazeljs/packages/agent",
+    "@hazeljs/ai": "file:../hazeljs/packages/ai"
+  },
+  "devDependencies": {
+    "@types/node": "^18.15.11",
+    "typescript": "^5.0.4",
+    "ts-node-dev": "^2.0.0",
+    "jest": "^29.5.0"
+  }
+}

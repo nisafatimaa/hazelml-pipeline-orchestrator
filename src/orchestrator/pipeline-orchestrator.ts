@@ -1,4 +1,4 @@
-import { AgentRegistry, Agent, Delegate } from '../../hazeljs/packages/agent/src/index';
+import { AgentRegistry, Agent, Delegate } from '@hazeljs/agent';
 import { PipelineConfig, PipelineStatus, PipelineResults } from '../types/pipeline';
 import { DataPreprocessorAgent } from '../agents/data-preprocessor';
 import { ModelTrainerAgent } from '../agents/model-trainer';

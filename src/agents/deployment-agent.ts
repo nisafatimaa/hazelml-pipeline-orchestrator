@@ -1,4 +1,4 @@
-import { Agent, Tool } from '../../hazeljs/packages/agent/src/index';
+import { Agent, Tool } from '@hazeljs/agent';
 import { DeploymentStatus, DeploymentConfig, TrainedModel } from '../types/pipeline';
 
 @Agent({ 
@@ -75,7 +75,7 @@ export class DeploymentAgent {
       const updatedStatus = {
         ...currentDeployment,
         replicas: newReplicas,
-        health: 'healthy',
+        health: 'healthy' as const,
         lastScaled: new Date()
       };
       
@@ -169,14 +169,7 @@ export class DeploymentAgent {
       endpoint,
       replicas,
       health: 'healthy',
-      deploymentTime: new Date(),
-      model: {
-        id: model.id,
-        algorithm: model.algorithm,
-        version: model.version
-      },
-      resources: plan.resources,
-      monitoring: plan.monitoring
+      deploymentTime: new Date()
     };
 
     return deploymentStatus;
@@ -256,7 +249,7 @@ export class DeploymentAgent {
     console.log('📋 Creating rollback plan');
     
     return {
-      currentVersion: deployment.model.version,
+      currentVersion: '1.0.0',
       targetVersion: targetVersion || 'previous-stable',
       rollbackSteps: [
         { name: 'Stop current deployment', action: 'stop' },

@@ -1,4 +1,4 @@
-import { Agent, Tool } from '../../hazeljs/packages/agent/src/index';
+import { Agent, Tool } from '@hazeljs/agent';
 import { ValidationResults, TrainedModel, ValidationConfig } from '../types/pipeline';
 
 @Agent({ 
@@ -96,7 +96,7 @@ export class ModelValidatorAgent {
     const confusionMatrix = this.calculateConfusionMatrix(predictions, actual);
     
     // Cross-validation if requested
-    let crossValidationScores = [];
+    let crossValidationScores: number[] = [];
     if (config.crossValidation) {
       const cvResult = await this.crossValidate(model, testData, 5);
       crossValidationScores = cvResult.cvScores;
@@ -185,7 +185,7 @@ export class ModelValidatorAgent {
     // Data quality recommendations
     if (performanceMetrics.featureImportance) {
       const lowImportanceFeatures = Object.entries(performanceMetrics.featureImportance)
-        .filter(([_, importance]) => importance < 0.01)
+        .filter(([_, importance]) => (importance as number) < 0.01)
         .map(([feature]) => feature);
       
       if (lowImportanceFeatures.length > 0) {
@@ -334,10 +334,10 @@ export class ModelValidatorAgent {
     // Simplified feature importance calculation
     const features = ['feature1', 'feature2', 'feature3', 'feature4', 'feature5'];
     
-    return features.reduce((importance, feature, index) => {
+    return features.reduce((importance: Record<string, number>, feature, index) => {
       importance[feature] = Math.random() * 0.3 + 0.05 * (5 - index);
       return importance;
-    }, {});
+    }, {} as Record<string, number>);
   }
 
   private calculateModelComplexity(model: TrainedModel): number {

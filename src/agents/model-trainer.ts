@@ -1,4 +1,4 @@
-import { Agent, Tool } from '../../hazeljs/packages/agent/src/index';
+import { Agent, Tool } from '@hazeljs/agent';
 import { TrainingMetrics, TrainedModel, TrainingConfig } from '../types/pipeline';
 
 @Agent({ 
@@ -143,7 +143,7 @@ export class ModelTrainerAgent {
     const trees = config.hyperparameters.n_estimators || 100;
     const maxDepth = config.hyperparameters.max_depth || 10;
     
-    const forest = [];
+    const forest: any[] = [];
     const startTime = Date.now();
     
     for (let i = 0; i < trees; i++) {
@@ -259,6 +259,29 @@ export class ModelTrainerAgent {
     };
   }
 
+  private calculateLinearCoefficients(features: number[][], targets: number[]): number[] {
+    // Simple linear regression coefficient calculation
+    const n = features.length;
+    const m = features[0].length;
+    const coefficients: number[] = [];
+    
+    for (let j = 0; j < m; j++) {
+      let sumX = 0, sumY = 0, sumXY = 0, sumX2 = 0;
+      
+      for (let i = 0; i < n; i++) {
+        sumX += features[i][j];
+        sumY += targets[i];
+        sumXY += features[i][j] * targets[i];
+        sumX2 += features[i][j] * features[i][j];
+      }
+      
+      const coefficient = (n * sumXY - sumX * sumY) / (n * sumX2 - sumX * sumX);
+      coefficients.push(coefficient);
+    }
+    
+    return coefficients;
+  }
+
   private async trainLinearRegression(trainData: any[], testData: any[], config: TrainingConfig): Promise<{
     model: any;
     trainingMetrics: TrainingMetrics;
@@ -342,7 +365,7 @@ export class ModelTrainerAgent {
   }
 
   private selectOptimizationStrategy(algorithm: string): string {
-    const strategies = {
+    const strategies: Record<string, string> = {
       'random-forest': 'grid_search',
       'svm': 'random_search',
       'neural-network': 'bayesian_optimization',
@@ -380,14 +403,14 @@ export class ModelTrainerAgent {
 
     for (const params of paramGrid) {
       const testConfig = { ...config, hyperparameters: params };
-      const { metrics } = await this.trainAlgorithm(
+      const { trainingMetrics } = await this.trainAlgorithm(
         data.slice(0, Math.floor(data.length * 0.8)), 
         data.slice(Math.floor(data.length * 0.8)), 
         testConfig
       );
       
-      if (metrics.accuracy > bestScore) {
-        bestScore = metrics.accuracy;
+      if (trainingMetrics.accuracy > bestScore) {
+        bestScore = trainingMetrics.accuracy;
         bestParams = params;
       }
     }
@@ -407,14 +430,14 @@ export class ModelTrainerAgent {
     for (let i = 0; i < iterations; i++) {
       const params = this.generateRandomParams(config.algorithm);
       const testConfig = { ...config, hyperparameters: params };
-      const { metrics } = await this.trainAlgorithm(
+      const { trainingMetrics } = await this.trainAlgorithm(
         data.slice(0, Math.floor(data.length * 0.8)), 
         data.slice(Math.floor(data.length * 0.8)), 
         testConfig
       );
       
-      if (metrics.accuracy > bestScore) {
-        bestScore = metrics.accuracy;
+      if (trainingMetrics.accuracy > bestScore) {
+        bestScore = trainingMetrics.accuracy;
         bestParams = params;
       }
     }

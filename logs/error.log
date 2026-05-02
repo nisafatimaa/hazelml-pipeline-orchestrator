@@ -1,0 +1,14 @@
+2026-05-03 00:10:20 [ERROR] Request handler error: res.status(...).send is not a function
+2026-05-03 00:10:20 [ERROR] Unhandled error: res.status(...).send is not a function | {"requestId":"req-1777749020010-8ymijr353","method":"GET","url":"/"}
+2026-05-03 00:12:20 [ERROR] Request handler error: res.send is not a function
+2026-05-03 00:12:20 [ERROR] Unhandled error: res.send is not a function | {"requestId":"req-1777749139999-jiho8f6oy","method":"GET","url":"/"}
+2026-05-03 00:13:30 [ERROR] Request handler error: res.send is not a function
+2026-05-03 00:13:30 [ERROR] Unhandled error: res.send is not a function | {"requestId":"req-1777749210361-pf2e8h4s8","method":"GET","url":"/"}
+2026-05-03 00:20:43 [ERROR] Request handler error: res.send is not a function
+2026-05-03 00:20:43 [ERROR] Unhandled error: res.send is not a function | {"requestId":"req-1777749643736-sj6lb1bg4","method":"GET","url":"/"}
+2026-05-03 00:20:45 [ERROR] Request handler error: res.send is not a function
+2026-05-03 00:20:45 [ERROR] Unhandled error: res.send is not a function | {"requestId":"req-1777749645536-zwybm2gm5","method":"GET","url":"/"}
+2026-05-03 00:20:46 [ERROR] Request handler error: res.send is not a function
+2026-05-03 00:20:46 [ERROR] Unhandled error: res.send is not a function | {"requestId":"req-1777749646337-9keaax3ys","method":"GET","url":"/"}
+2026-05-03 00:20:46 [ERROR] Request handler error: res.send is not a function
+2026-05-03 00:20:46 [ERROR] Unhandled error: res.send is not a function | {"requestId":"req-1777749646585-wz6r0cixd","method":"GET","url":"/"}

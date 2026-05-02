@@ -1,4 +1,4 @@
-import { Agent, Tool } from '../../hazeljs/packages/agent/src/index';
+import { Agent, Tool } from '@hazeljs/agent';
 import { ProcessingMetadata, DataQuality, DataSource } from '../types/pipeline';
 
 @Agent({ 
@@ -13,11 +13,7 @@ export class DataPreprocessorAgent {
     name: 'preprocessDataset',
     description: 'Cleans, transforms, and engineers features from raw dataset'
   })
-  async preprocessDataset(dataSource: DataSource, config: any = {}): Promise<{
-    processedData: any[];
-    metadata: ProcessingMetadata;
-    quality: DataQuality;
-  }> {
+  async preprocessDataset(dataSource: DataSource, config: any = {}) {
     console.log(`🔧 HazelJS DataPreprocessor: Processing ${dataSource.type} dataset`);
     
     const startTime = Date.now();

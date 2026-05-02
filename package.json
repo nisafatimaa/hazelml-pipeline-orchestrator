@@ -10,9 +10,9 @@
     "test": "jest"
   },
   "dependencies": {
-    "@hazeljs/core": "file:../hazeljs/packages/core",
-    "@hazeljs/agent": "file:../hazeljs/packages/agent",
-    "@hazeljs/ai": "file:../hazeljs/packages/ai"
+    "@hazeljs/core": "^0.2.0",
+    "@hazeljs/agent": "^0.2.0",
+    "@hazeljs/ai": "^0.2.0"
   },
   "devDependencies": {
     "@types/node": "^18.15.11",
